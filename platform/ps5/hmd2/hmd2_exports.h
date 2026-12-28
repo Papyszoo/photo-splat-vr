@@ -3,6 +3,32 @@
 #ifndef HMD2_EXPORTS_H
 #define HMD2_EXPORTS_H
 
+/* libSceHmd2 14.23 (14.00, 14.23, 14.42) */
+static const export_sig_t kExports_libSceHmd2_1423[] = {
+    {"sceHmd2Initialize", 0x2a220u},
+    {"sceHmd2Terminate", 0x2a2c0u},
+    {"sceHmd2Open", 0x2a2f0u},
+    {"sceHmd2Close", 0x2a490u},
+    {"sceHmd2GetDeviceInformation", 0x2a740u},
+    {"sceHmd2GetFieldOfViewWithoutHandle", 0x274b0u},
+    {"sceHmd2ReprojectionQueryBufferSizeAlign", 0x21530u},
+    {"sceHmd2ReprojectionQueryDisplayBufferSizeAlign", 0x215b0u},
+    {"sceHmd2ReprojectionInitialize", 0x21670u},
+    {"sceHmd2ReprojectionTerminate", 0x21a60u},
+    {"sceHmd2ReprojectionEnableVrMode", 0x21b70u},
+    {"sceHmd2ReprojectionDisableVrMode", 0x21c00u},
+    {"sceHmd2ReprojectionBeginFrame", 0x21d40u},
+    {"sceHmd2ReprojectionGetPredictedDisplayTime", 0x21d50u},
+    {"sceHmd2ReprojectionSetParam", 0x21d80u},
+    {"sceHmd2ReprojectionSetRenderConfig", 0x21da0u},
+    {"sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign", 0x21e20u},
+    {"sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign", 0x21e30u},
+    {"sceHmd2ReprojectionEnableMirroring", 0x21e40u},
+    {"sceHmd2ReprojectionDisableMirroring", 0x21ec0u},
+    {"sceHmd2ReprojectionSetMirroringOption", 0x21f30u},
+};
+static const export_anchor_t kAnchor_libSceHmd2_1423 = {0x7c706u, "Not Initialized"};
+
 /* libSceHmd2 13.60 (13.20, 13.60) */
 static const export_sig_t kExports_libSceHmd2_1360[] = {
     {"sceHmd2Initialize", 0x2a670u},
@@ -107,6 +133,32 @@ static const export_sig_t kExports_libSceHmd2_1000[] = {
 };
 static const export_anchor_t kAnchor_libSceHmd2_1000 = {0x136686u, "Not Initialized"};
 
+/* libSceHmd2 9.00 (9.00, 9.05, 9.20, 9.40, 9.60) */
+static const export_sig_t kExports_libSceHmd2_900[] = {
+    {"sceHmd2Initialize", 0x2a310u},
+    {"sceHmd2Terminate", 0x2a3a0u},
+    {"sceHmd2Open", 0x2a3d0u},
+    {"sceHmd2Close", 0x2a570u},
+    {"sceHmd2GetDeviceInformation", 0x2a820u},
+    {"sceHmd2GetFieldOfViewWithoutHandle", 0x275b0u},
+    {"sceHmd2ReprojectionQueryBufferSizeAlign", 0x215a0u},
+    {"sceHmd2ReprojectionQueryDisplayBufferSizeAlign", 0x21620u},
+    {"sceHmd2ReprojectionInitialize", 0x216c0u},
+    {"sceHmd2ReprojectionTerminate", 0x21a90u},
+    {"sceHmd2ReprojectionEnableVrMode", 0x21ba0u},
+    {"sceHmd2ReprojectionDisableVrMode", 0x21c30u},
+    {"sceHmd2ReprojectionBeginFrame", 0x21d80u},
+    {"sceHmd2ReprojectionGetPredictedDisplayTime", 0x21d90u},
+    {"sceHmd2ReprojectionSetParam", 0x21dc0u},
+    {"sceHmd2ReprojectionSetRenderConfig", 0x21de0u},
+    {"sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign", 0x21e60u},
+    {"sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign", 0x21e70u},
+    {"sceHmd2ReprojectionEnableMirroring", 0x21e80u},
+    {"sceHmd2ReprojectionDisableMirroring", 0x21f00u},
+    {"sceHmd2ReprojectionSetMirroringOption", 0x21f70u},
+};
+static const export_anchor_t kAnchor_libSceHmd2_900 = {0x13b4e2u, "Not Initialized"};
+
 /* libSceHmd2 8.40 (8.40) */
 static const export_sig_t kExports_libSceHmd2_840[] = {
     {"sceHmd2Initialize", 0x29a30u},
@@ -159,6 +211,58 @@ static const export_sig_t kExports_libSceHmd2_761[] = {
 };
 static const export_anchor_t kAnchor_libSceHmd2_761 = {0x1306c3u, "Awarped depth mip chain R"};
 
+/* libSceHmd2 6.50 (6.50) */
+static const export_sig_t kExports_libSceHmd2_650[] = {
+    {"sceHmd2Initialize", 0x248d0u},
+    {"sceHmd2Terminate", 0x24960u},
+    {"sceHmd2Open", 0x24990u},
+    {"sceHmd2Close", 0x24ae0u},
+    {"sceHmd2GetDeviceInformation", 0x24d80u},
+    {"sceHmd2GetFieldOfViewWithoutHandle", 0x21c40u},
+    {"sceHmd2ReprojectionQueryBufferSizeAlign", 0x1fd70u},
+    {"sceHmd2ReprojectionQueryDisplayBufferSizeAlign", 0x1fdf0u},
+    {"sceHmd2ReprojectionInitialize", 0x1fe80u},
+    {"sceHmd2ReprojectionTerminate", 0x20230u},
+    {"sceHmd2ReprojectionEnableVrMode", 0x20340u},
+    {"sceHmd2ReprojectionDisableVrMode", 0x203d0u},
+    {"sceHmd2ReprojectionBeginFrame", 0x204d0u},
+    {"sceHmd2ReprojectionGetPredictedDisplayTime", 0x204e0u},
+    {"sceHmd2ReprojectionSetParam", 0x20510u},
+    {"sceHmd2ReprojectionSetRenderConfig", 0x20530u},
+    {"sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign", 0x20550u},
+    {"sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign", 0x20560u},
+    {"sceHmd2ReprojectionEnableMirroring", 0x20570u},
+    {"sceHmd2ReprojectionDisableMirroring", 0x205f0u},
+    {"sceHmd2ReprojectionSetMirroringOption", 0x20660u},
+};
+static const export_anchor_t kAnchor_libSceHmd2_650 = {0x123e36u, "SceHmd2ImageMutex"};
+
+/* libSceHmd2 6.02 (6.02) */
+static const export_sig_t kExports_libSceHmd2_602[] = {
+    {"sceHmd2Initialize", 0x1d660u},
+    {"sceHmd2Terminate", 0x1d6f0u},
+    {"sceHmd2Open", 0x1d720u},
+    {"sceHmd2Close", 0x1d870u},
+    {"sceHmd2GetDeviceInformation", 0x1db10u},
+    {"sceHmd2GetFieldOfViewWithoutHandle", 0x1a9d0u},
+    {"sceHmd2ReprojectionQueryBufferSizeAlign", 0x18c70u},
+    {"sceHmd2ReprojectionQueryDisplayBufferSizeAlign", 0x18c90u},
+    {"sceHmd2ReprojectionInitialize", 0x18d20u},
+    {"sceHmd2ReprojectionTerminate", 0x190d0u},
+    {"sceHmd2ReprojectionEnableVrMode", 0x191e0u},
+    {"sceHmd2ReprojectionDisableVrMode", 0x19270u},
+    {"sceHmd2ReprojectionBeginFrame", 0x19370u},
+    {"sceHmd2ReprojectionGetPredictedDisplayTime", 0x19380u},
+    {"sceHmd2ReprojectionSetParam", 0x193b0u},
+    {"sceHmd2ReprojectionSetRenderConfig", 0x193d0u},
+    {"sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign", 0x193f0u},
+    {"sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign", 0x19400u},
+    {"sceHmd2ReprojectionEnableMirroring", 0x19410u},
+    {"sceHmd2ReprojectionDisableMirroring", 0x19490u},
+    {"sceHmd2ReprojectionSetMirroringOption", 0x19500u},
+};
+static const export_anchor_t kAnchor_libSceHmd2_602 = {0x11b5eeu, "SceHmd2ImageMutex"};
+
 /* libSceHmd2 5.50 (5.50) */
 static const export_sig_t kExports_libSceHmd2_550[] = {
     {"sceHmd2Initialize", 0x1bf90u},
@@ -186,14 +290,29 @@ static const export_sig_t kExports_libSceHmd2_550[] = {
 static const export_anchor_t kAnchor_libSceHmd2_550 = {0x11685eu, "SceHmd2ImageMutex"};
 
 static const export_table_t kTables_libSceHmd2[] = {
+    {1423, kExports_libSceHmd2_1423, sizeof kExports_libSceHmd2_1423 / sizeof *kExports_libSceHmd2_1423, &kAnchor_libSceHmd2_1423},
     {1360, kExports_libSceHmd2_1360, sizeof kExports_libSceHmd2_1360 / sizeof *kExports_libSceHmd2_1360, &kAnchor_libSceHmd2_1360},
     {1240, kExports_libSceHmd2_1240, sizeof kExports_libSceHmd2_1240 / sizeof *kExports_libSceHmd2_1240, &kAnchor_libSceHmd2_1240},
     {1160, kExports_libSceHmd2_1160, sizeof kExports_libSceHmd2_1160 / sizeof *kExports_libSceHmd2_1160, &kAnchor_libSceHmd2_1160},
     {1000, kExports_libSceHmd2_1000, sizeof kExports_libSceHmd2_1000 / sizeof *kExports_libSceHmd2_1000, &kAnchor_libSceHmd2_1000},
+    {900, kExports_libSceHmd2_900, sizeof kExports_libSceHmd2_900 / sizeof *kExports_libSceHmd2_900, &kAnchor_libSceHmd2_900},
     {840, kExports_libSceHmd2_840, sizeof kExports_libSceHmd2_840 / sizeof *kExports_libSceHmd2_840, &kAnchor_libSceHmd2_840},
     {761, kExports_libSceHmd2_761, sizeof kExports_libSceHmd2_761 / sizeof *kExports_libSceHmd2_761, &kAnchor_libSceHmd2_761},
+    {650, kExports_libSceHmd2_650, sizeof kExports_libSceHmd2_650 / sizeof *kExports_libSceHmd2_650, &kAnchor_libSceHmd2_650},
+    {602, kExports_libSceHmd2_602, sizeof kExports_libSceHmd2_602 / sizeof *kExports_libSceHmd2_602, &kAnchor_libSceHmd2_602},
     {550, kExports_libSceHmd2_550, sizeof kExports_libSceHmd2_550 / sizeof *kExports_libSceHmd2_550, &kAnchor_libSceHmd2_550},
 };
+
+/* libSceVrTracker2 14.23 (14.00, 14.23, 14.42) */
+static const export_sig_t kExports_libSceVrTracker2_1423[] = {
+    {"sceVrTracker2QueryMemory", 0xe0u},
+    {"sceVrTracker2Initialize", 0x230u},
+    {"sceVrTracker2Finalize", 0x1140u},
+    {"sceVrTracker2RegisterDevice", 0x11e0u},
+    {"sceVrTracker2UnregisterDevice", 0x13d0u},
+    {"sceVrTracker2GetResult", 0x2890u},
+};
+static const export_anchor_t kAnchor_libSceVrTracker2_1423 = {0x11e8cdu, "MININLIERS-FOR-MULTICAMSTRICTGRAVITYBOOT"};
 
 /* libSceVrTracker2 13.60 (13.20, 13.40, 13.60) */
 static const export_sig_t kExports_libSceVrTracker2_1360[] = {
@@ -239,6 +358,17 @@ static const export_sig_t kExports_libSceVrTracker2_1000[] = {
 };
 static const export_anchor_t kAnchor_libSceVrTracker2_1000 = {0x11aa7du, "MININLIERS-FOR-MULTICAMSTRICTGRAVITYBOOT"};
 
+/* libSceVrTracker2 9.00 (9.00, 9.05, 9.20, 9.40, 9.60) */
+static const export_sig_t kExports_libSceVrTracker2_900[] = {
+    {"sceVrTracker2QueryMemory", 0xe0u},
+    {"sceVrTracker2Initialize", 0x220u},
+    {"sceVrTracker2Finalize", 0x10e0u},
+    {"sceVrTracker2RegisterDevice", 0x1170u},
+    {"sceVrTracker2UnregisterDevice", 0x1380u},
+    {"sceVrTracker2GetResult", 0x2870u},
+};
+static const export_anchor_t kAnchor_libSceVrTracker2_900 = {0x115a3du, "MININLIERS-FOR-MULTICAMSTRICTGRAVITYBOOT"};
+
 /* libSceVrTracker2 8.40 (8.40) */
 static const export_sig_t kExports_libSceVrTracker2_840[] = {
     {"sceVrTracker2QueryMemory", 0xe0u},
@@ -261,6 +391,28 @@ static const export_sig_t kExports_libSceVrTracker2_761[] = {
 };
 static const export_anchor_t kAnchor_libSceVrTracker2_761 = {0x116779u, "SceVrtMtxDepthMapWork"};
 
+/* libSceVrTracker2 6.50 (6.50) */
+static const export_sig_t kExports_libSceVrTracker2_650[] = {
+    {"sceVrTracker2QueryMemory", 0xe0u},
+    {"sceVrTracker2Initialize", 0x230u},
+    {"sceVrTracker2Finalize", 0xb90u},
+    {"sceVrTracker2RegisterDevice", 0xc20u},
+    {"sceVrTracker2UnregisterDevice", 0xdb0u},
+    {"sceVrTracker2GetResult", 0x2300u},
+};
+static const export_anchor_t kAnchor_libSceVrTracker2_650 = {0xf0034u, "\x40\x0b\xf1\xff\x90\x39\x00\x00\x90\x0b\xf1\xff\xb0\x39\x00\x00", 16u};
+
+/* libSceVrTracker2 6.02 (6.02) */
+static const export_sig_t kExports_libSceVrTracker2_602[] = {
+    {"sceVrTracker2QueryMemory", 0xe0u},
+    {"sceVrTracker2Initialize", 0x230u},
+    {"sceVrTracker2Finalize", 0xae0u},
+    {"sceVrTracker2RegisterDevice", 0xb70u},
+    {"sceVrTracker2UnregisterDevice", 0xd00u},
+    {"sceVrTracker2GetResult", 0x2250u},
+};
+static const export_anchor_t kAnchor_libSceVrTracker2_602 = {0xf0034u, "\x90\x0a\xf1\xff\x90\x39\x00\x00\xe0\x0a\xf1\xff\xb0\x39\x00\x00", 16u};
+
 /* libSceVrTracker2 5.50 (5.50) */
 static const export_sig_t kExports_libSceVrTracker2_550[] = {
     {"sceVrTracker2QueryMemory", 0xe0u},
@@ -273,12 +425,16 @@ static const export_sig_t kExports_libSceVrTracker2_550[] = {
 static const export_anchor_t kAnchor_libSceVrTracker2_550 = {0xf8361u, "SCALEDPOTHOLE-THRESHOLD"};
 
 static const export_table_t kTables_libSceVrTracker2[] = {
+    {1423, kExports_libSceVrTracker2_1423, sizeof kExports_libSceVrTracker2_1423 / sizeof *kExports_libSceVrTracker2_1423, &kAnchor_libSceVrTracker2_1423},
     {1360, kExports_libSceVrTracker2_1360, sizeof kExports_libSceVrTracker2_1360 / sizeof *kExports_libSceVrTracker2_1360, &kAnchor_libSceVrTracker2_1360},
     {1240, kExports_libSceVrTracker2_1240, sizeof kExports_libSceVrTracker2_1240 / sizeof *kExports_libSceVrTracker2_1240, &kAnchor_libSceVrTracker2_1240},
     {1160, kExports_libSceVrTracker2_1160, sizeof kExports_libSceVrTracker2_1160 / sizeof *kExports_libSceVrTracker2_1160, &kAnchor_libSceVrTracker2_1160},
     {1000, kExports_libSceVrTracker2_1000, sizeof kExports_libSceVrTracker2_1000 / sizeof *kExports_libSceVrTracker2_1000, &kAnchor_libSceVrTracker2_1000},
+    {900, kExports_libSceVrTracker2_900, sizeof kExports_libSceVrTracker2_900 / sizeof *kExports_libSceVrTracker2_900, &kAnchor_libSceVrTracker2_900},
     {840, kExports_libSceVrTracker2_840, sizeof kExports_libSceVrTracker2_840 / sizeof *kExports_libSceVrTracker2_840, &kAnchor_libSceVrTracker2_840},
     {761, kExports_libSceVrTracker2_761, sizeof kExports_libSceVrTracker2_761 / sizeof *kExports_libSceVrTracker2_761, &kAnchor_libSceVrTracker2_761},
+    {650, kExports_libSceVrTracker2_650, sizeof kExports_libSceVrTracker2_650 / sizeof *kExports_libSceVrTracker2_650, &kAnchor_libSceVrTracker2_650},
+    {602, kExports_libSceVrTracker2_602, sizeof kExports_libSceVrTracker2_602 / sizeof *kExports_libSceVrTracker2_602, &kAnchor_libSceVrTracker2_602},
     {550, kExports_libSceVrTracker2_550, sizeof kExports_libSceVrTracker2_550 / sizeof *kExports_libSceVrTracker2_550, &kAnchor_libSceVrTracker2_550},
 };
 

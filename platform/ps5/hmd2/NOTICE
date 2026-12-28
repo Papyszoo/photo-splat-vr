@@ -5,3 +5,10 @@ The notices for the code ported into this directory (PS5VR,
 HLA-PSVR2's PS5XR runtime, and ps5-native-app-boilerplate via PS5_Vulkan) live
 in the repository's top-level THIRD_PARTY_NOTICES.md, under "Ported into the
 PS5 payloads and titles". That file is the one to update when the port changes.
+
+The libSceHmd2 and libSceVrTracker2 export offset tables for builds 1423, 900,
+650 and 602 (in tools/export-tables/tables.json and emitted as
+hmd2_exports.h) are from Ghost-VR (https://github.com/theghostonline1/Ghost-VR,
+GPL-3.0-or-later), commit 567ff80e8b8d4399a91d5e91ba06c3043269ee8b, file
+pc/ps5xr/runtime/src/vr_exports.h, cut to the names this app resolves; see
+THIRD_PARTY_NOTICES.md for the notice.

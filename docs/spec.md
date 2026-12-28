@@ -38,7 +38,7 @@ The app runs as a native PS5 title, so it gets the GPU and about 11.4 GiB of uni
 
 | Area | Constraint | Basis |
 | --- | --- | --- |
-| Firmware | 7.00 to 13.60. Test matrix starts with 13.60 and 7.20 | [PS5LM](https://github.com/cobanov/PS5LM/wiki), [PS5VR](https://github.com/tertiumndatur/PS5VR) |
+| Firmware | Only the versions with a PS VR2 export table, listed in README.md (Requirements). Test matrix starts with 13.60 and 7.20 | [PS5LM](https://github.com/cobanov/PS5LM/wiki), [PS5VR](https://github.com/tertiumndatur/PS5VR) |
 | Payloads | kstuff(-lite), etaHEN, ShadowMountPlus required. elfldr on port 9021 recommended | [PS5LM](https://github.com/cobanov/PS5LM/wiki), [PS5VR](https://github.com/mtp-24/PS5VR) |
 | GPU API | Vulkan via the PS5\_Vulkan RADV port, linked directly (no Vulkan loader) | [PS5LM build doc](https://github.com/cobanov/PS5LM/blob/main/docs/BUILDING.md) |
 | Memory | One RADV unified heap of about 11.44 GiB for the whole app | [PS5LM build doc](https://github.com/cobanov/PS5LM/blob/main/docs/BUILDING.md) |

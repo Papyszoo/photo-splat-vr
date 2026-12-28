@@ -133,7 +133,8 @@ struct export_sig_t {
 };
 struct export_anchor_t {
     uint32_t va;
-    const char *text;
+    const char *text;   // text anchor, or the bytes when len is nonzero
+    uint32_t len = 0;   // nonzero: compare exactly len bytes (may contain NUL)
 };
 struct export_table_t {
     int fw;
@@ -374,7 +375,7 @@ uintptr_t module_base(int handle, const char *file, ModuleInfo *info) {
 
 bool anchor_matches(const ModuleInfo *info, uintptr_t base, const export_anchor_t *anchor) {
     const uintptr_t want = base + anchor->va;
-    const size_t len = std::strlen(anchor->text) + 1;
+    const size_t len = anchor->len != 0 ? anchor->len : std::strlen(anchor->text) + 1;
     for (uint32_t i = 0; i < info->nseg && i < 4; i++) {
         const uintptr_t lo = info->seg[i].addr;
         const uintptr_t hi = lo + info->seg[i].size;

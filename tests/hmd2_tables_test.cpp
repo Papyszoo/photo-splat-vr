@@ -1,6 +1,7 @@
 // The generated export tables (platform/ps5/hmd2/hmd2_exports.h): every table
 // carries every name hmd2.cpp resolves, the firmware set is the one imported
-// from PS5VR, and a library's tables are newest-first with distinct anchors.
+// from PS5VR and Ghost-VR, and a library's tables are newest-first with
+// distinct anchors.
 //
 // hmd2.cpp's module_table() returns the first table whose anchor matches, so a
 // table copied with one row missing, or two tables of one library sharing an
@@ -25,7 +26,8 @@ struct export_sig_t {
 };
 struct export_anchor_t {
     uint32_t va;
-    const char* text;
+    const char* text;   // text anchor, or the bytes when len is nonzero
+    uint32_t len = 0;   // nonzero: compare exactly len bytes (may contain NUL)
 };
 struct export_table_t {
     int fw;
@@ -63,9 +65,9 @@ Library library(const char* name, const export_table_t (&tables)[N],
 std::vector<Library> libraries() {
     return {
         library("libSceHmd2", kTables_libSceHmd2, kHmd2Names,
-                {1360, 1240, 1160, 1000, 840, 761, 550}),
+                {1423, 1360, 1240, 1160, 1000, 900, 840, 761, 650, 602, 550}),
         library("libSceVrTracker2", kTables_libSceVrTracker2, kVrTracker2Names,
-                {1360, 1240, 1160, 1000, 840, 761, 550}),
+                {1423, 1360, 1240, 1160, 1000, 900, 840, 761, 650, 602, 550}),
         library("libSceVrHand", kTables_libSceVrHand, kVrHandNames, {1360, 1240}),
     };
 }
@@ -78,7 +80,18 @@ const export_sig_t* find_export(const export_table_t& table, const char* name) {
 }
 
 bool same_anchor(const export_anchor_t& a, const export_anchor_t& b) {
-    return a.va == b.va && std::strcmp(a.text, b.text) == 0;
+    if (a.va != b.va)
+        return false;
+    if (a.len == 0 && b.len == 0)
+        return std::strcmp(a.text, b.text) == 0;
+    return a.len == b.len && std::memcmp(a.text, b.text, a.len) == 0;
+}
+
+const export_table_t* find_table(const Library& lib, int fw) {
+    for (size_t t = 0; t < lib.count; t++)
+        if (lib.tables[t].fw == fw)
+            return &lib.tables[t];
+    return nullptr;
 }
 
 }  // namespace
@@ -92,7 +105,10 @@ TEST_CASE("every export table carries every name hmd2 resolves") {
             CAPTURE(table.fw);
             REQUIRE(table.anchor != nullptr);
             REQUIRE(table.anchor->text != nullptr);
-            CHECK(std::strlen(table.anchor->text) > 0);
+            if (table.anchor->len != 0)
+                CHECK(table.anchor->len == 16);
+            else
+                CHECK(std::strlen(table.anchor->text) > 0);
             REQUIRE(table.exports != nullptr);
             REQUIRE(table.count > 0);
             for (const char* name : *lib.names) {
@@ -144,6 +160,28 @@ TEST_CASE("10.01 is served by the 10.00 table") {
             found = found || lib.tables[t].fw == 1000;
         CHECK(found);
     }
+}
+
+TEST_CASE("6.02 and 6.50 tracker anchors are 16 bytes and differ") {
+    // Both builds have the same strings at the same addresses and exports
+    // 0xb0 apart, so their anchors are 16 bytes of read-only data instead.
+    const std::vector<Library> libs = libraries();
+    const Library* tracker = nullptr;
+    for (const Library& lib : libs)
+        if (std::strcmp(lib.name, "libSceVrTracker2") == 0)
+            tracker = &lib;
+    REQUIRE(tracker != nullptr);
+    const export_table_t* t650 = find_table(*tracker, 650);
+    const export_table_t* t602 = find_table(*tracker, 602);
+    REQUIRE(t650 != nullptr);
+    REQUIRE(t602 != nullptr);
+    REQUIRE(t650->anchor != nullptr);
+    REQUIRE(t602->anchor != nullptr);
+    CHECK(t650->anchor->len == 16);
+    CHECK(t602->anchor->len == 16);
+    CHECK(t650->anchor->va == t602->anchor->va);
+    CHECK(std::memcmp(t650->anchor->text, t602->anchor->text, 16) != 0);
+    CHECK(!same_anchor(*t650->anchor, *t602->anchor));
 }
 
 TEST_CASE("a library's tables do not share an anchor") {

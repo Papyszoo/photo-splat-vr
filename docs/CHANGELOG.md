@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.1
+
+### Added
+
+- PS VR2 export tables for firmware 14.00, 14.23, 14.42, 9.00, 9.05, 9.20, 9.40, 9.60, 6.50 and 6.02, for `libSceHmd2` and `libSceVrTracker2`, from the Ghost-VR project (<https://github.com/theghostonline1/Ghost-VR>, GPL-3.0-or-later, commit `567ff80e8b8d4399a91d5e91ba06c3043269ee8b`), cut to the names this app resolves. They are in `tools/export-tables/tables.json` and emitted as `platform/ps5/hmd2/hmd2_exports.h`; the notices are in `THIRD_PARTY_NOTICES.md`. The 9.00 to 9.60 line also corrects the 0.7.0 README, which listed those versions as supported while their table was missing.
+- Byte anchors for export tables. An anchor is a NUL-terminated text string, or explicit bytes in hex with a length where two builds keep every string at the same address. The 6.50 and 6.02 `libSceVrTracker2` tables use 16 bytes of read-only data at `0xf0034`; `export_anchor_t` gains a `len` field and `anchor_matches` compares exactly `len` bytes when it is nonzero. `tools/export-tables` and `tests/hmd2_tables_test.cpp` cover the new tables and anchors.
+
+### Changed
+
+- The version is 0.7.1 (`contentVersion` `01.007.001`).
+
 ## 0.7.0
 
 ### Added

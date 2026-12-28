@@ -6,26 +6,63 @@
     "platform/ps5/hmd2/hmd2_exports.h. Never edit offsets by hand: a wrong",
     "offset cannot be detected at runtime, only the anchor string can.",
     "fw is the firmware without the dot (1360 = 13.60), as in PS5VR.",
-    "'anchor' is the check string: {virtual address in the library, text}. The",
-    "app uses a table only if the string sits at that address in the loaded",
+    "'anchor' is the check: {virtual address in the library, text}. The app",
+    "uses a table only if the string sits at that address in the loaded",
     "library's read-only segment, so a table can never be applied to a build it",
-    "was not generated from. There is no firmware-version gate: module_table()",
-    "in hmd2.cpp tries every table's anchor, newest first, and the console uses",
-    "the one whose library build matches. 'covers' lists the firmware PS5VR",
-    "checked that same build on; it documents the aliases, it is not a lookup.",
-    "10.01 (kern.sdk_version 0x10010000) is expected to hit the 1000 anchor, the",
-    "build PS5VR checked on 10.00/10.40/10.60; 10.01 itself has not been run.",
-    "Source: PS5VR app/src/vr_exports_{1360,1240,1160,1000,840,761,550}.h",
-    "(GPL-3.0, see platform/ps5/hmd2/NOTICE). libSceVrHand is listed only where",
-    "its API matches 13.60's (12.20 and later): 10.x and 11.60 take other",
-    "Initialize/Start/GetResult parameters, and 8.40, 7.x and 5.50 have no",
-    "VrHand table in PS5VR either, so the optional bind stays off there and",
-    "logs one line. libSceSystemService is not imported: this app exits with",
+    "was not generated from. 6.02 and 6.50's libSceVrTracker2 keep every string",
+    "at the same address with exports 0xb0 apart, so their anchor is 16 bytes",
+    "instead: {va, bytes (hex)}, and all 16 bytes are compared. There is no",
+    "firmware-version gate: module_table() in hmd2.cpp tries every table's",
+    "anchor, newest first, and the console uses the one whose library build",
+    "matches. 'covers' lists the firmware checked for that same build; it",
+    "documents the aliases, it is not a lookup. 10.01 (kern.sdk_version",
+    "0x10010000) is expected to hit the 1000 anchor, the build PS5VR checked on",
+    "10.00/10.40/10.60; 10.01 itself has not been run.",
+    "Sources: PS5VR app/src/vr_exports_{1360,1240,1160,1000,840,761,550}.h",
+    "(GPL-3.0, see platform/ps5/hmd2/NOTICE); 1423, 900, 650 and 602 from",
+    "Ghost-VR pc/ps5xr/runtime/src/vr_exports.h (GPL-3.0-or-later, commit",
+    "567ff80e8b8d4399a91d5e91ba06c3043269ee8b), cut to the names this app",
+    "resolves. libSceVrHand is listed only where its API matches 13.60's (12.20",
+    "and later): 10.x and 11.60 take other Initialize/Start/GetResult",
+    "parameters, and 8.40, 7.x and 5.50 have no VrHand table in PS5VR either,",
+    "so the optional bind stays off there and logs one line; Ghost-VR's",
+    "libSceVrHand tables are not imported (the app loads it for a log line",
+    "only). libSceSystemService is not imported: this app exits with",
     "sceSystemServiceLoadExec, not PS5VR's sceShellCoreUtilExitApp."
   ],
   "libraries": {
     "libSceHmd2": {
       "firmware": {
+        "1423": {
+          "covers": "14.00, 14.23, 14.42",
+          "anchor": {
+            "va": 509702,
+            "text": "Not Initialized"
+          },
+          "exports": {
+            "sceHmd2Initialize": 172576,
+            "sceHmd2Terminate": 172736,
+            "sceHmd2Open": 172784,
+            "sceHmd2Close": 173200,
+            "sceHmd2GetDeviceInformation": 173888,
+            "sceHmd2GetFieldOfViewWithoutHandle": 160944,
+            "sceHmd2ReprojectionQueryBufferSizeAlign": 136496,
+            "sceHmd2ReprojectionQueryDisplayBufferSizeAlign": 136624,
+            "sceHmd2ReprojectionInitialize": 136816,
+            "sceHmd2ReprojectionTerminate": 137824,
+            "sceHmd2ReprojectionEnableVrMode": 138096,
+            "sceHmd2ReprojectionDisableVrMode": 138240,
+            "sceHmd2ReprojectionBeginFrame": 138560,
+            "sceHmd2ReprojectionGetPredictedDisplayTime": 138576,
+            "sceHmd2ReprojectionSetParam": 138624,
+            "sceHmd2ReprojectionSetRenderConfig": 138656,
+            "sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign": 138784,
+            "sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign": 138800,
+            "sceHmd2ReprojectionEnableMirroring": 138816,
+            "sceHmd2ReprojectionDisableMirroring": 138944,
+            "sceHmd2ReprojectionSetMirroringOption": 139056
+          }
+        },
         "1360": {
           "covers": "13.20, 13.60",
           "anchor": {
@@ -146,6 +183,36 @@
             "sceHmd2ReprojectionSetMirroringOption": 138336
           }
         },
+        "900": {
+          "covers": "9.00, 9.05, 9.20, 9.40, 9.60",
+          "anchor": {
+            "va": 1291490,
+            "text": "Not Initialized"
+          },
+          "exports": {
+            "sceHmd2Initialize": 172816,
+            "sceHmd2Terminate": 172960,
+            "sceHmd2Open": 173008,
+            "sceHmd2Close": 173424,
+            "sceHmd2GetDeviceInformation": 174112,
+            "sceHmd2GetFieldOfViewWithoutHandle": 161200,
+            "sceHmd2ReprojectionQueryBufferSizeAlign": 136608,
+            "sceHmd2ReprojectionQueryDisplayBufferSizeAlign": 136736,
+            "sceHmd2ReprojectionInitialize": 136896,
+            "sceHmd2ReprojectionTerminate": 137872,
+            "sceHmd2ReprojectionEnableVrMode": 138144,
+            "sceHmd2ReprojectionDisableVrMode": 138288,
+            "sceHmd2ReprojectionBeginFrame": 138624,
+            "sceHmd2ReprojectionGetPredictedDisplayTime": 138640,
+            "sceHmd2ReprojectionSetParam": 138688,
+            "sceHmd2ReprojectionSetRenderConfig": 138720,
+            "sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign": 138848,
+            "sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign": 138864,
+            "sceHmd2ReprojectionEnableMirroring": 138880,
+            "sceHmd2ReprojectionDisableMirroring": 139008,
+            "sceHmd2ReprojectionSetMirroringOption": 139120
+          }
+        },
         "840": {
           "covers": "8.40",
           "anchor": {
@@ -206,6 +273,66 @@
             "sceHmd2ReprojectionSetMirroringOption": 127920
           }
         },
+        "650": {
+          "covers": "6.50",
+          "anchor": {
+            "va": 1195574,
+            "text": "SceHmd2ImageMutex"
+          },
+          "exports": {
+            "sceHmd2Initialize": 149712,
+            "sceHmd2Terminate": 149856,
+            "sceHmd2Open": 149904,
+            "sceHmd2Close": 150240,
+            "sceHmd2GetDeviceInformation": 150912,
+            "sceHmd2GetFieldOfViewWithoutHandle": 138304,
+            "sceHmd2ReprojectionQueryBufferSizeAlign": 130416,
+            "sceHmd2ReprojectionQueryDisplayBufferSizeAlign": 130544,
+            "sceHmd2ReprojectionInitialize": 130688,
+            "sceHmd2ReprojectionTerminate": 131632,
+            "sceHmd2ReprojectionEnableVrMode": 131904,
+            "sceHmd2ReprojectionDisableVrMode": 132048,
+            "sceHmd2ReprojectionBeginFrame": 132304,
+            "sceHmd2ReprojectionGetPredictedDisplayTime": 132320,
+            "sceHmd2ReprojectionSetParam": 132368,
+            "sceHmd2ReprojectionSetRenderConfig": 132400,
+            "sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign": 132432,
+            "sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign": 132448,
+            "sceHmd2ReprojectionEnableMirroring": 132464,
+            "sceHmd2ReprojectionDisableMirroring": 132592,
+            "sceHmd2ReprojectionSetMirroringOption": 132704
+          }
+        },
+        "602": {
+          "covers": "6.02",
+          "anchor": {
+            "va": 1160686,
+            "text": "SceHmd2ImageMutex"
+          },
+          "exports": {
+            "sceHmd2Initialize": 120416,
+            "sceHmd2Terminate": 120560,
+            "sceHmd2Open": 120608,
+            "sceHmd2Close": 120944,
+            "sceHmd2GetDeviceInformation": 121616,
+            "sceHmd2GetFieldOfViewWithoutHandle": 109008,
+            "sceHmd2ReprojectionQueryBufferSizeAlign": 101488,
+            "sceHmd2ReprojectionQueryDisplayBufferSizeAlign": 101520,
+            "sceHmd2ReprojectionInitialize": 101664,
+            "sceHmd2ReprojectionTerminate": 102608,
+            "sceHmd2ReprojectionEnableVrMode": 102880,
+            "sceHmd2ReprojectionDisableVrMode": 103024,
+            "sceHmd2ReprojectionBeginFrame": 103280,
+            "sceHmd2ReprojectionGetPredictedDisplayTime": 103296,
+            "sceHmd2ReprojectionSetParam": 103344,
+            "sceHmd2ReprojectionSetRenderConfig": 103376,
+            "sceHmd2ReprojectionGetMirroringWorkMemorySizeAlign": 103408,
+            "sceHmd2ReprojectionGetMirroringDisplayBufferSizeAlign": 103424,
+            "sceHmd2ReprojectionEnableMirroring": 103440,
+            "sceHmd2ReprojectionDisableMirroring": 103568,
+            "sceHmd2ReprojectionSetMirroringOption": 103680
+          }
+        },
         "550": {
           "covers": "5.50",
           "anchor": {
@@ -240,6 +367,21 @@
     },
     "libSceVrTracker2": {
       "firmware": {
+        "1423": {
+          "covers": "14.00, 14.23, 14.42",
+          "anchor": {
+            "va": 1173709,
+            "text": "MININLIERS-FOR-MULTICAMSTRICTGRAVITYBOOT"
+          },
+          "exports": {
+            "sceVrTracker2QueryMemory": 224,
+            "sceVrTracker2Initialize": 560,
+            "sceVrTracker2Finalize": 4416,
+            "sceVrTracker2RegisterDevice": 4576,
+            "sceVrTracker2UnregisterDevice": 5072,
+            "sceVrTracker2GetResult": 10384
+          }
+        },
         "1360": {
           "covers": "13.20, 13.40, 13.60",
           "anchor": {
@@ -300,6 +442,21 @@
             "sceVrTracker2GetResult": 10368
           }
         },
+        "900": {
+          "covers": "9.00, 9.05, 9.20, 9.40, 9.60",
+          "anchor": {
+            "va": 1137213,
+            "text": "MININLIERS-FOR-MULTICAMSTRICTGRAVITYBOOT"
+          },
+          "exports": {
+            "sceVrTracker2QueryMemory": 224,
+            "sceVrTracker2Initialize": 544,
+            "sceVrTracker2Finalize": 4320,
+            "sceVrTracker2RegisterDevice": 4464,
+            "sceVrTracker2UnregisterDevice": 4992,
+            "sceVrTracker2GetResult": 10352
+          }
+        },
         "840": {
           "covers": "8.40",
           "anchor": {
@@ -328,6 +485,36 @@
             "sceVrTracker2RegisterDevice": 3056,
             "sceVrTracker2UnregisterDevice": 3584,
             "sceVrTracker2GetResult": 8944
+          }
+        },
+        "650": {
+          "covers": "6.50",
+          "anchor": {
+            "va": 983092,
+            "bytes": "400bf1ff90390000900bf1ffb0390000"
+          },
+          "exports": {
+            "sceVrTracker2QueryMemory": 224,
+            "sceVrTracker2Initialize": 560,
+            "sceVrTracker2Finalize": 2960,
+            "sceVrTracker2RegisterDevice": 3104,
+            "sceVrTracker2UnregisterDevice": 3504,
+            "sceVrTracker2GetResult": 8960
+          }
+        },
+        "602": {
+          "covers": "6.02",
+          "anchor": {
+            "va": 983092,
+            "bytes": "900af1ff90390000e00af1ffb0390000"
+          },
+          "exports": {
+            "sceVrTracker2QueryMemory": 224,
+            "sceVrTracker2Initialize": 560,
+            "sceVrTracker2Finalize": 2784,
+            "sceVrTracker2RegisterDevice": 2928,
+            "sceVrTracker2UnregisterDevice": 3328,
+            "sceVrTracker2GetResult": 8784
           }
         },
         "550": {

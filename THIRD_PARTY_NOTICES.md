@@ -303,6 +303,17 @@ content, merged here.
 - Modified for this project: the buffers are filled by this project's own
   Vulkan pass instead of an OpenXR swapchain, and framed by `hmd2`'s API.
 
+### Ghost-VR
+
+- Upstream: <https://github.com/theghostonline1/Ghost-VR>, commit
+  `567ff80e8b8d4399a91d5e91ba06c3043269ee8b`
+- License: GNU General Public License v3.0 or later
+- Used for: the `libSceHmd2` and `libSceVrTracker2` export offset tables for
+  builds 1423 (14.00, 14.23, 14.42), 900 (9.00, 9.05, 9.20, 9.40, 9.60), 650
+  (6.50) and 602 (6.02), from `pc/ps5xr/runtime/src/vr_exports.h`, cut to the
+  names this app resolves. They are in `tools/export-tables/tables.json` and
+  emitted as `platform/ps5/hmd2/hmd2_exports.h`. No Ghost-VR code is copied.
+
 ### ps5-native-app-boilerplate (via PS5_Vulkan)
 
 - Upstream: <https://github.com/mihawk-99/PS5_Vulkan>, `src/demo_renderer.cpp`

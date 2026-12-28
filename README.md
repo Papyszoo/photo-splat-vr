@@ -10,16 +10,17 @@ The SHARP backend is an independent reimplementation of the
 written from the paper and the reference code's observable behaviour. No Apple
 code and no model weights are part of this repository.
 
-v0.7.0 adds PS5 Media Remote support and switches between VR and the TV when
-PS VR2 is turned on or off during a session. v0.6.2 gets SHARP ready about three
-times faster and starts the same session on the TV when there is no PS VR2. v0.6
-builds on the library features of v0.5 (photos in the common camera and web
-formats, splat import, rotate left or right on any photo or scene entry, and
-network libraries over SMB and NFS): the photo
-picker browses folders on every source, scenes can be saved straight to a
-network folder, and the TV shows its own picture and menu. v0.1 does what the
-project set out to do: photos are converted on the console and the resulting
-scenes display in VR and on the TV. DA2-Small ships as an alternative, with
+v0.7.1 adds PS VR2 support tables for firmware 14.00, 14.23, 14.42, 9.00 to
+9.60, 6.50 and 6.02. v0.7.0 adds PS5 Media Remote support and switches between
+VR and the TV when PS VR2 is turned on or off during a session. v0.6.2 gets
+SHARP ready about three times faster and starts the same session on the TV when
+there is no PS VR2. v0.6 builds on the library features of v0.5 (photos in the
+common camera and web formats, splat import, rotate left or right on any photo
+or scene entry, and network libraries over SMB and NFS): the photo picker
+browses folders on every source, scenes can be saved straight to a network
+folder, and the TV shows its own picture and menu. v0.1 does what the project
+set out to do: photos are converted on the console and the resulting scenes
+display in VR and on the TV. DA2-Small ships as an alternative, with
 approximate scene size.
 
 - Repository: <https://github.com/Papyszoo/photo-splat-vr>
@@ -27,24 +28,22 @@ approximate scene size.
 - Decisions: [`docs/PLAN.md`](docs/PLAN.md)
 - Known issues: [`docs/BACKLOG.md`](docs/BACKLOG.md)
 
-## What is new in 0.7.0
+## What is new in 0.7.1
 
-- **PS VR2 on or off during a session.** Turning the headset on while the app
-  runs on the TV switches the session to VR; turning it off during VR switches
-  back to the TV. The scene and the open menu stay where they were, and
-  downloads and conversions keep running; no restart is needed.
-- **PS5 Media Remote support.** In a menu the **D-pad** moves the focus,
-  **Enter** selects, **Back** goes back and **Options** opens the menu. In a
-  scene, D-pad left/right step to the previous/next scene, holding **Enter** for
-  about a second recentres, and **Options** opens the menu. The remote's media
-  keys (play/pause, rewind, fast-forward) are not passed to apps by the system,
-  so they do nothing here.
-- **The grab is gone.** **L1/R1** only switch scenes now on every controller;
-  scaling stays on **L2/R2**.
-- The version is 0.7.0 (`contentVersion` `01.007.000`). The 0.6.2 changes and
-  earlier features (SHARP setup in about 11 minutes, a TV session without
-  PS VR2, folder browser, output folder, network albums, the TV's own picture)
-  are unchanged; see the v0.6.2 release notes.
+- **PS VR2 support tables for more firmware.** Added tables for firmware 14.00,
+  14.23, 14.42, 9.00 to 9.60, 6.50 and 6.02. The 9.00 to 9.60 line also
+  corrects an earlier README error: those versions were listed as supported,
+  but their table was missing.
+- **Source.** The new tables come from the Ghost-VR project
+  (<https://github.com/theghostonline1/Ghost-VR>, GPL-3.0); the notices are in
+  the repository.
+- **Untested on console.** All new firmware versions are untested on console.
+  If a firmware has no table, the app shows a card and can still run on the TV.
+- The version is 0.7.1 (`contentVersion` `01.007.001`). The 0.7.0 changes and
+  earlier features (PS VR2 on or off during a session, PS5 Media Remote,
+  SHARP setup in about 11 minutes, a TV session without PS VR2, folder browser,
+  output folder, network albums, the TV's own picture) are unchanged; see the
+  v0.7.0 release notes.
 
 ## Formats
 
@@ -71,8 +70,11 @@ both. Scenes on a share open where they lie, without a copy on the console.
 
 ## Requirements
 
-- A jailbroken PS5 on a supported firmware (7.00 to 13.60; 13.60 is the tested
-  one) with a foreground user signed in.
+- A jailbroken PS5 on a supported firmware (tables for 5.50, 6.02, 6.50, 7.20,
+  7.61, 8.40, 9.00-9.60, 10.00-10.60, 11.60, 12.20, 12.40, 13.20-13.60, 14.00,
+  14.23 and 14.42; 13.60 is the tested one, all others are untested on console)
+  with a foreground user signed in. On another firmware the app shows the
+  unsupported-firmware card and can still run on the TV.
 - A homebrew loader that registers titles from `/data/homebrew/<title id>`; this
   release installs as **PPSA99770** ("Photo Splat VR") with ShadowMountPlus. The
   development build is **PPSA99202** ("Photo Splat VR Dev"); both can be
@@ -319,7 +321,7 @@ their own licences:
 - Apple ML research for the SHARP paper and reference implementation; the ggml
   backend here is an independent reimplementation.
 - PS5VR (Husam Osman) and HLA-PSVR2 (theghostonline) for the PS VR2 runtime
-  path.
+  path; PS5VR and Ghost-VR for the export tables.
 - PS5_Vulkan and ps5-native-app-boilerplate (BlackBearReloaded, Mihawk-99) for
   the title packaging and VideoOut layout.
 - PS5LM (cobanov) for the documented RADV and title-build behaviour.
